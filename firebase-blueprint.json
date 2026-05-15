@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Card": {
+      "title": "Flash Card",
+      "description": "An interactive flashcard object.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "translations": {
+          "type": "object",
+          "description": "Mapping of language code (en, id, cn) to the word."
+        },
+        "pronunciations": {
+          "type": "object",
+          "description": "Mapping of language code to phonetic pronunciation."
+        },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["translations", "imageUrl"]
+    },
+    "UserProgress": {
+      "title": "User Progress",
+      "description": "Tracking learning state for SRS.",
+      "type": "object",
+      "properties": {
+        "cardId": { "type": "string" },
+        "userId": { "type": "string" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "difficultyScore": { "type": "number", "description": "Higher means more likely to show up." }
+      },
+      "required": ["cardId", "userId"]
+    }
+  },
+  "firestore": {
+    "cards": { "schema": "Card", "description": "Global list of flashcards." },
+    "users/{userId}/progress": { "schema": "UserProgress", "description": "Per-user learning progress." }
+  }
+}

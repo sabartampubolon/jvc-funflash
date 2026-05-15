@@ -1,0 +1,6 @@
+{
+  "name": "Fun with Flash Cards",
+  "description": "An interactive flashcard app for toddlers with AI translations, pronunciation guides, and SRS learning logic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
